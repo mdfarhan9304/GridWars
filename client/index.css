@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Monochrome, ink-on-paper. The ONLY color in the app lives on claimed tiles. */
+    --background: 45 13% 92%;        /* toned paper desk */
+    --foreground: 30 8% 9%;          /* near-black ink */
+    --card: 45 33% 99%;              /* bright sheet */
+    --card-foreground: 30 8% 9%;
+    --primary: 30 8% 9%;             /* ink */
+    --primary-foreground: 45 30% 97%;
+    --secondary: 42 9% 87%;
+    --secondary-foreground: 30 8% 9%;
+    --muted: 42 9% 89%;
+    --muted-foreground: 35 5% 40%;
+    --accent: 30 8% 9%;
+    --accent-foreground: 45 30% 97%;
+    --border: 36 8% 78%;             /* hairline rule */
+    --input: 36 8% 78%;
+    --ring: 30 8% 20%;
+    --radius: 0.4rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Engineering graph paper: a fine ink grid with a heavier rule every 5 cells,
+       plus a soft vignette of light from the upper-right. */
+    background-color: hsl(var(--background));
+    background-image:
+      linear-gradient(hsl(30 8% 9% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(30 8% 9% / 0.04) 1px, transparent 1px),
+      linear-gradient(hsl(30 8% 9% / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(30 8% 9% / 0.06) 1px, transparent 1px),
+      radial-gradient(1100px 620px at 100% -6%, hsl(45 40% 100% / 0.7), transparent 60%);
+    background-size:
+      26px 26px,
+      26px 26px,
+      130px 130px,
+      130px 130px,
+      100% 100%;
+    background-attachment: fixed;
+    overflow: hidden;
+  }
+
+  #root {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  /* Frosted white sheet — reads as paper floating over the desk grid. */
+  .glass {
+    background: hsl(45 33% 99% / 0.8);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+  }
+  /* Crisp top highlight + soft drop shadow for printed-card depth. */
+  .sheen {
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.9),
+      0 1px 0 0 hsl(36 8% 78% / 0.6),
+      0 22px 44px -28px hsl(30 10% 10% / 0.4);
+  }
+  /* Swiss section label — the recurring typographic motif. */
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(36 8% 72%);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(36 8% 60%);
+}
